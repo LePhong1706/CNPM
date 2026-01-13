@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Giao vu - Hoc phan tu chon";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_EducationNav")
+    <section class="portal-content">
+        <h1>Học phần tự chọn</h1>
+        <p>Quản lý nhóm học phần theo chuyên ngành.</p>
+
+        <div class="section-block" data-edu-filter data-target="edu-optional-table">
+            <h3>Bo loc</h3>
+            <div class="toolbar">
+                <select class="input-text" data-filter="major">
+                    <option value="all">Tất cả chuyên ngành</option>
+                    <option value="CNPM">CNPM</option>
+                    <option value="ATTT">ATTT</option>
+                    <option value="HTTT">HTTT</option>
+                </select>
+                <select class="input-text" data-filter="class">
+                    <option value="all">Tất cả lớp</option>
+                    <option value="K58">K58</option>
+                    <option value="K59">K59</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-block" data-edu-form data-target="edu-optional-table">
+            <h3>Thêm / cập nhật học phần tự chọn</h3>
+            <div class="toolbar">
+                <input class="input-text" data-field="group" placeholder="Nhóm tự chọn" />
+                <input class="input-text" data-field="courses" placeholder="Danh sách học phần" />
+                <input class="input-text" data-field="credits" placeholder="Số tín chỉ yêu cầu" />
+            </div>
+            <div class="toolbar">
+                <input class="input-text" data-field="major" placeholder="Chuyên ngành" />
+                <input class="input-text" data-field="class" placeholder="Lớp" />
+                <input class="input-text" data-field="note" placeholder="Ghi chú" />
+            </div>
+            <div class="toolbar">
+                <button class="btn" type="button" data-action="save">Lưu nhóm</button>
+                <button class="btn secondary" type="button" data-action="cancel">Hủy</button>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h3>Danh sách học phần tự chọn</h3>
+            <table class="portal-table" id="edu-optional-table" data-columns="group,courses,credits,major,class,note">
+                <thead>
+                    <tr>
+                        <th>Nhóm tự chọn</th>
+                        <th>Danh sách học phần</th>
+                        <th>Số tín chỉ yêu cầu</th>
+                        <th>Chuyên ngành</th>
+                        <th>Lớp</th>
+                        <th>Ghi chú</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-major="CNPM" data-class="K58">
+                        <td>Chuyên đề</td>
+                        <td>IoT, Cloud Computing, Big Data</td>
+                        <td>6</td>
+                        <td>CNPM</td>
+                        <td>K58</td>
+                        <td>Chọ 2 mon bất kỳ</td>
+                        <td>
+                            <button class="btn secondary" type="button" data-edit>Sửa</button>
+                            <button class="btn secondary" type="button" data-delete>Xoá</button>
+                        </td>
+                    </tr>
+                    <tr data-major="HTTT" data-class="K59">
+                        <td>Kỹ năng</td>
+                        <td>Quản trị dự án, Kỹ năng mềm</td>
+                        <td>3</td>
+                        <td>HTTT</td>
+                        <td>K59</td>
+                        <td>Tự chọn theo nhóm</td>
+                        <td>
+                            <button class="btn secondary" type="button" data-edit>Sửa</button>
+                            <button class="btn secondary" type="button" data-delete>Xoá</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/education-crud.js" asp-append-version="true"></script>
+}

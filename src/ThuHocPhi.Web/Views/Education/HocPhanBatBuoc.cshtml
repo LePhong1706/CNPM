@@ -1,0 +1,78 @@
+@{
+    ViewData["Title"] = "Giao vu - Hoc phan bat buoc";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_EducationNav")
+    <section class="portal-content">
+        <h1>Học phần bắt buộc</h1>
+        <p>Quản lý học phần bắt buộc theo chuyên ngành và lớp.</p>
+
+        <div class="section-block" data-edu-filter data-target="edu-required-table">
+            <h3>Bộ lọc</h3>
+            <div class="toolbar">
+                <select class="input-text" data-filter="major">
+                    <option value="all">Tất cả chuyên ngành</option>
+                    <option value="CNPM">CNPM</option>
+                    <option value="ATTT">ATTT</option>
+                    <option value="HTTT">HTTT</option>
+                </select>
+                <select class="input-text" data-filter="class">
+                    <option value="all">Tất cả khóa</option>
+                    <option value="K57">K57</option>
+                    <option value="K58">K58</option>
+                    <option value="K59">K59</option>
+                    <option value="K60">K60</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-block" data-edu-form data-target="edu-required-table">
+            <h3>Thêm / cập nhật học phần bắt buộc</h3>
+            <div class="toolbar">
+                <input class="input-text" data-field="code" placeholder="Mã học phần" />
+                <input class="input-text" data-field="name" placeholder="Tên học phần" />
+                <input class="input-text" data-field="credits" placeholder="Số tín chỉ" />
+            </div>
+            <div class="toolbar">
+                <input class="input-text" data-field="major" placeholder="Chuyên ngành" />
+                <input class="input-text" data-field="class" placeholder="Lớp" />
+                <input class="input-text" data-field="note" placeholder="Ghi chú" />
+            </div>
+            <div class="toolbar">
+                <button class="btn" type="button" data-action="save">Lưu học phần</button>
+                <button class="btn secondary" type="button" data-action="cancel">Hủy</button>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h3>Danh sách học phần bắt buộc</h3>
+            <table class="portal-table" id="edu-required-table" data-columns="code,name,credits,major,class,note" data-edu-api="/api/hoc-phan" data-edu-type="Bắt buộc">
+                <thead>
+                    <tr>
+                        <th>Mã học phần</th>
+                        <th>Tên học phần</th>
+                        <th>Số tín chỉ</th>
+                        <th>Chuyên ngành</th>
+                        <th>Lớp</th>
+                        <th>Ghi chú</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="7">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/education-crud.js" asp-append-version="true"></script>
+}

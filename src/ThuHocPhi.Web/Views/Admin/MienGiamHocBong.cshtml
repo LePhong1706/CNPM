@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Mien giam va hoc bong";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_AdminNav")
+    <section class="portal-content">
+        <h1>Miễn giảm &amp; học bổng</h1>
+        <p>Theo dõi danh sách sinh viên đã được miễn giảm và phê duyệt học bổng.</p>
+
+        <div class="section-block">
+            <h3>Sinh viên được miễn giảm học phí</h3>
+            <table class="portal-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã sinh viên</th>
+                        <th>Họ tên</th>
+                        <th>Chính sách</th>
+                        <th>Mức miễn giảm</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>SV002</td>
+                        <td>Tran Thi Bach</td>
+                        <td>Ho ngheo/Vung sau vung xa</td>
+                        <td>50%</td>
+                        <td>Da phe duyet boi ke toan</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-block">
+            <h3>Phe duyet hoc bong</h3>
+            <div class="toolbar">
+                <input class="input-text" id="hb-ma-sv" placeholder="Mã sinh viên" list="hb-ma-sv-list" />
+                <input class="input-text" id="hb-ma-hoc-bong" placeholder="Mã học bổng" list="hb-ma-hoc-bong-list" />
+                <input class="input-text" id="hb-ma-hoc-ky" placeholder="Mã học kỳ" list="hb-ma-hoc-ky-list" />
+            </div>
+            <div class="toolbar">
+                <input class="input-text" id="hb-khoa-dao-tao" placeholder="Khoá đào tạo" list="hb-khoa-dao-tao-list" />
+                <input class="input-text" id="hb-lop-chuyen-nganh" placeholder="Lớp chuyên ngành" list="hb-lop-chuyen-nganh-list" />
+            </div>
+            <div class="toolbar">
+                <input class="input-text" id="hb-ghi-chu" placeholder="Ghi chú (nếu có)" />
+                <button class="btn" type="button" id="btn-duyet-hoc-bong">Phê duyệt học bổng</button>
+            </div>
+            <pre class="portal-result" id="hb-output"></pre>
+        </div>
+    </section>
+</div>
+
+<datalist id="hb-ma-sv-list">
+    <option value="SV001"></option>
+    <option value="SV002"></option>
+    <option value="SV003"></option>
+</datalist>
+<datalist id="hb-ma-hoc-bong-list">
+    <option value="HB_A"></option>
+    <option value="HB_B"></option>
+    <option value="HB_LEQUYDON"></option>
+    <option value="HB_GIAM_20"></option>
+</datalist>
+<datalist id="hb-ma-hoc-ky-list">
+    <option value="HK1-2025-2026"></option>
+    <option value="HK2-2025-2026"></option>
+</datalist>
+<datalist id="hb-khoa-dao-tao-list">
+    <option value="K58"></option>
+    <option value="K59"></option>
+</datalist>
+<datalist id="hb-lop-chuyen-nganh-list">
+    <option value="CNPM-K58"></option>
+    <option value="ATTT-K59"></option>
+</datalist>
+
+@section Scripts {
+    <script src="~/js/admin-hoc-bong.js" asp-append-version="true"></script>
+}

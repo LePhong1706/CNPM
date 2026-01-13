@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Giao vu - Tin chi toi thieu";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_EducationNav")
+    <section class="portal-content">
+        <h1>Tín chỉ tối thiểu</h1>
+        <p>Thiết lập quy định tín chỉ tối thiểu/tối đa theo từng chuyên ngành.</p>
+
+        <div class="section-block" data-edu-filter data-target="edu-credit-table">
+            <h3>Bo loc</h3>
+            <div class="toolbar">
+                <select class="input-text" data-filter="major">
+                    <option value="all">Tất cả chuyên ngành</option>
+                    <option value="CNPM">CNPM</option>
+                    <option value="ATTT">ATTT</option>
+                    <option value="HTTT">HTTT</option>
+                </select>
+                <select class="input-text" data-filter="class">
+                    <option value="all">Tất cả lớp</option>
+                    <option value="K58">K58</option>
+                    <option value="K59">K59</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-block" data-edu-form data-target="edu-credit-table">
+            <h3>Thêm / cập nhật quy định</h3>
+            <div class="toolbar">
+                <input class="input-text" data-field="major" placeholder="Chuyên ngành" />
+                <input class="input-text" data-field="class" placeholder="Lớp" />
+                <input class="input-text" data-field="min" placeholder="Tín chỉ tối thiểu" />
+            </div>
+            <div class="toolbar">
+                <input class="input-text" data-field="max" placeholder="Tín chỉ tối đa" />
+                <input class="input-text" data-field="note" placeholder="Ghi chú" />
+                <button class="btn" type="button" data-action="save">Lưu quy định</button>
+                <button class="btn secondary" type="button" data-action="cancel">Hủy</button>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h3>Danh sách quy định tín chỉ</h3>
+            <table class="portal-table" id="edu-credit-table" data-columns="major,class,min,max,note">
+                <thead>
+                    <tr>
+                        <th>Chuyên ngành</th>
+                        <th>Lớp</th>
+                        <th>Tối thiểu</th>
+                        <th>Tối đa</th>
+                        <th>Ghi chú</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-major="CNPM" data-class="K58">
+                        <td>CNPM</td>
+                        <td>K58</td>
+                        <td>12</td>
+                        <td>25</td>
+                        <td>Ap dung cho he dan su</td>
+                        <td>
+                            <button class="btn secondary" type="button" data-edit>Sua</button>
+                            <button class="btn secondary" type="button" data-delete>Xoa</button>
+                        </td>
+                    </tr>
+                    <tr data-major="ATTT" data-class="K59">
+                        <td>ATTT</td>
+                        <td>K59</td>
+                        <td>14</td>
+                        <td>24</td>
+                        <td>Yeu cau tin chi nang cao</td>
+                        <td>
+                            <button class="btn secondary" type="button" data-edit>Sua</button>
+                            <button class="btn secondary" type="button" data-delete>Xoa</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/education-crud.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Giao vu - Thong bao ket qua";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_EducationNav")
+    <section class="portal-content">
+        <h1>Thông báo kết quả học tập</h1>
+        <p>Gửi thông báo kết quả học tập theo chuyên ngành, lớp.</p>
+
+        <div class="section-block" data-edu-filter data-target="edu-result-table">
+            <h3>Bo loc</h3>
+            <div class="toolbar">
+                <select class="input-text" data-filter="major">
+                    <option value="all">Tất cả chuyên ngành</option>
+                    <option value="CNPM">CNPM</option>
+                    <option value="ATTT">ATTT</option>
+                    <option value="HTTT">HTTT</option>
+                </select>
+                <select class="input-text" data-filter="class">
+                    <option value="all">Tất cả lớp</option>
+                    <option value="K58">K58</option>
+                    <option value="K59">K59</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-block" data-edu-form data-target="edu-result-table">
+            <h3>Tạo thông báo mới</h3>
+            <div class="toolbar">
+                <input class="input-text" data-field="title" placeholder="Tiêu đề thông báo" />
+                <input class="input-text" data-field="term" placeholder="Học kỳ/Năm học" />
+                <input class="input-text" data-field="major" placeholder="Chuyên ngành" />
+            </div>
+            <div class="toolbar">
+                <input class="input-text" data-field="class" placeholder="Lớp" />
+                <input class="input-text" data-field="content" placeholder="Nội dung thông báo" />
+                <button class="btn" type="button" data-action="save">Lưu thông báo</button>
+                <button class="btn secondary" type="button" data-action="cancel">Hủy</button>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h3>Danh sách thông báo</h3>
+            <table class="portal-table" id="edu-result-table" data-columns="title,term,major,class,content">
+                <thead>
+                    <tr>
+                        <th>Tiêu đề</th>
+                        <th>Học kỳ</th>
+                        <th>Chuyên ngành</th>
+                        <th>Lớp</th>
+                        <th>Nội dung</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-major="CNPM" data-class="K58">
+                        <td>Thong bao ket qua HK1</td>
+                        <td>HK1 2025/2026</td>
+                        <td>CNPM</td>
+                        <td>K58</td>
+                        <td>Ket qua da duoc cap nhat tren cong thong tin.</td>
+                        <td>
+                            <button class="btn secondary" type="button" data-edit>Sua</button>
+                            <button class="btn secondary" type="button" data-delete>Xoa</button>
+                        </td>
+                    </tr>
+                    <tr data-major="HTTT" data-class="K59">
+                        <td>Thong bao diem TB</td>
+                        <td>HK2 2024/2025</td>
+                        <td>HTTT</td>
+                        <td>K59</td>
+                        <td>Vui long kiem tra diem trung binh ky.</td>
+                        <td>
+                            <button class="btn secondary" type="button" data-edit>Sua</button>
+                            <button class="btn secondary" type="button" data-delete>Xoa</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/education-crud.js" asp-append-version="true"></script>
+}

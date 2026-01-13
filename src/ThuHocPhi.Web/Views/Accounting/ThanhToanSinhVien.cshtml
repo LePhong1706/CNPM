@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Ke toan - Thanh toan hoc phi";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_AccountingNav")
+    <section class="portal-content">
+        <h1>Thanh toán học phí sinh viên</h1>
+        <p>Theo dõi chi tiết cac khoản thu, đã thanh toán va còn nợ.</p>
+
+        <div class="section-block" data-ma-hoc-ky="HK1_2526">
+            <h3>Danh sach cong no chi tiet</h3>
+            <table class="portal-table" id="student-payment-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Họ tên</th>
+                        <th>Ngày sinh</th>
+                        <th>Lớp</th>
+                        <th>Số tín chỉ</th>
+                        <th>Thành tiền</th>
+                        <th>Miễn giảm</th>
+                        <th>Học phí sau miễn giảm</th>
+                        <th>Đã thanh toán</th>
+                        <th>Còn nợ</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="accounting-summary-body"></tbody>
+            </table>
+        </div>
+
+        <div class="section-block" id="payment-detail">
+            <h3>Chi tiet dong hoc phi</h3>
+            <div class="toolbar">
+                <span class="tag" id="detail-name">Chọn sinh viên để xem chi tiết</span>
+                <span class="tag" id="detail-class"></span>
+                <span class="tag" id="detail-credits"></span>
+            </div>
+            <div class="toolbar">
+                <span class="tag" id="detail-paid"></span>
+                <span class="tag" id="detail-remaining"></span>
+                <span class="tag" id="detail-count"></span>
+            </div>
+            <table class="portal-table">
+                <thead>
+                    <tr>
+                        <th>Kỳ</th>
+                        <th>Ngày đóng</th>
+                        <th>Số tiền</th>
+                        <th>Số biên lai</th>
+                        <th>Mã thanh toán</th>
+                    </tr>
+                </thead>
+                <tbody id="detail-payment-body"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/accounting-payments.js" asp-append-version="true"></script>
+}

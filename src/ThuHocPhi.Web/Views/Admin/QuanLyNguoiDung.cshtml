@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Quan ly nguoi dung";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_AdminNav")
+    <section class="portal-content">
+        <h1>Quản lý người dùng</h1>
+        <p>Tạo mới, phân quyền và khóa/mở tài khoản.</p>
+
+        <div class="toolbar">
+            <button class="btn" type="button" data-admin-action="add-user">Thêm người dùng</button>
+            <button class="btn secondary" type="button" data-admin-action="export-user">Xuất danh sách</button>
+        </div>
+
+        <table class="portal-table" id="admin-user-table">
+            <thead>
+                <tr>
+                    <th>Tài khoản</th>
+                    <th>Họ tên</th>
+                    <th>Vai trò</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>admin</td>
+                    <td>Quản trị hệ thống</td>
+                    <td>Administrator</td>
+                    <td><span class="badge ok">Hoạt động</span></td>
+                    <td><button class="btn secondary" type="button" data-edit-user>Sửa</button></td>
+                </tr>
+                <tr>
+                    <td>ketoan01</td>
+                    <td>Phòng tài chính</td>
+                    <td>PhongTaiChinh</td>
+                    <td><span class="badge ok">Hoat dong</span></td>
+                    <td><button class="btn secondary" type="button" data-edit-user>Sửa</button></td>
+                </tr>
+                <tr>
+                    <td>daotao01</td>
+                    <td>Phòng đào tạo</td>
+                    <td>PhongDaoTao</td>
+                    <td><span class="badge warn">Tạm khoá</span></td>
+                    <td><button class="btn secondary" type="button" data-toggle-user>Mở khóa</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-actions.js" asp-append-version="true"></script>
+}

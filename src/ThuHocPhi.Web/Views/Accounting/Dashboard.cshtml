@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Ke toan - Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+}
+
+<div class="portal">
+    @await Html.PartialAsync("_AccountingNav")
+    <section class="portal-content">
+        <h1>Dashboard tài chính</h1>
+        <p>Tổng hợp công nợ học phí và xử lý miễn giảm, học bổng.</p>
+
+        <div class="section-block">
+            <h3>Danh sach cong no sinh vien</h3>
+            <table class="portal-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Họ tên</th>
+                        <th>Ngày sinh</th>
+                        <th>Lớp chuyên ngành</th>
+                        <th>Số tínn chỉ đăng ký</th>
+                        <th>Thành tiền</th>
+                        <th>Miễn giảm</th>
+                        <th>Học phí sau miễn giảm</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Nguyen Van An</td>
+                        <td>15/01/2005</td>
+                        <td>CNPM-K58</td>
+                        <td>18</td>
+                        <td>12.000.000d</td>
+                        <td>0d</td>
+                        <td>12.000.000d</td>
+                        <td>Khong mien giam</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Tran Thi Bach</td>
+                        <td>20/03/2005</td>
+                        <td>CNPM-K58</td>
+                        <td>16</td>
+                        <td>10.500.000d</td>
+                        <td>50% (Ho ngheo)</td>
+                        <td>5.250.000d</td>
+                        <td>Tieu chuan: Ho ngheo/Vung sau vung xa</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
